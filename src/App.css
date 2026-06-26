@@ -1,38 +1,245 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  background: #181818;
+  color: #f5f5f5;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
   min-height: 100vh;
+}
+
+.App-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+nav {
+  background: #232323;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
   display: flex;
-  flex-direction: column;
+  gap: 2rem;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
 }
 
-.App-link {
-  color: #61dafb;
+nav a {
+  color: #ff9800;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+nav a:hover {
+  color: #fff;
+}
+
+h1 {
+  color: #ff9800;
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+input[type="text"] {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 6px 0 0 6px;
+  font-size: 1.1rem;
+  background: #232323;
+  color: #fff;
+  outline: none;
+  width: 320px;
+  transition: box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+  box-shadow: 0 0 0 2px #ff9800;
+}
+
+button {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  background: #ff9800;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #ffa726;
+}
+
+.MovieList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.MovieCard {
+  background: #232323;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.18s, box-shadow 0.18s;
+  border: 2px solid transparent;
+}
+
+.MovieCard:hover {
+  transform: translateY(-7px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+  border: 2px solid #ff9800;
+}
+
+.MovieCard img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  background: #444;
+  border-bottom: 1px solid #333;
+}
+
+.MovieCard h4 {
+  margin: 1rem 0 0.2rem 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.MovieCard p {
+  margin: 0 0 1rem 0;
+  color: #bbb;
+  font-size: 0.98rem;
+}
+
+/* ----------- MODAL STYLES ----------- */
+.ModalOverlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 999;
+}
+
+.MovieDetail-inline {
+  background: #232323;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+  padding: 1.2rem;
+  margin-top: 1rem;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96);}
+  to   { opacity: 1; transform: scale(1);}
+}
+
+.MovieDetail-modal {
+  position: fixed;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #232323;
+  color: #fff;
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+  z-index: 1000;
+  min-width: 350px;
+  max-width: 95vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  font-size: 1.08rem;
+}
+
+.MovieDetail-modal img {
+  float: left;
+  width: 180px;
+  margin-right: 2rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  background: #444;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.MovieDetail-modal button {
+  float: right;
+  background: #ff1744;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.3rem;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 1rem;
+  margin-top: -1rem;
+  transition: background 0.2s;
+}
+
+.MovieDetail-modal button:hover {
+  background: #ff5252;
+}
+
+.MovieDetail-modal h2 {
+  margin-top: 0;
+  color: #ff9800;
+  font-size: 2rem;
+}
+
+.MovieDetail-modal p, .MovieDetail-modal strong {
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.MovieDetail-modal .favorite-btn {
+  background: #ff9800;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.08rem;
+  cursor: pointer;
+  margin-top: 1.2rem;
+  transition: background 0.2s;
+}
+
+.MovieDetail-modal .favorite-btn:hover {
+  background: #ffa726;
+}
+
+@media (max-width: 900px) {
+  .MovieDetail-modal {
+    padding: 1.2rem;
+    min-width: 0;
   }
-  to {
-    transform: rotate(360deg);
+  .MovieDetail-modal img {
+    float: none;
+    display: block;
+    margin: 0 auto 1rem auto;
+    width: 90vw;
+    max-width: 260px;
   }
+}
+
+/* ----------- NO MOVIES FOUND MESSAGE ----------- */
+.no-movies-message {
+  color: #bbb;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
 }
